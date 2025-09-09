@@ -1,0 +1,2 @@
+patchedDependencies:
+  '@tanstack/react-form': patches/@tanstack__react-form.patch

@@ -1,0 +1,20 @@
+diff --git a/dist/esm/start/createServerValidate.js b/dist/esm/start/createServerValidate.js
+index d0b8394c86f6953d9d525729db749e4f6b65cb28..282b0cfc6f4e07c4ad54d05942c7245aeed28c34 100644
+--- a/dist/esm/start/createServerValidate.js
++++ b/dist/esm/start/createServerValidate.js
+@@ -1,5 +1,5 @@
+ import { isGlobalFormValidationError, isStandardSchemaValidator, standardSchemaValidators } from "@tanstack/form-core";
+-import { getHeader } from "@tanstack/react-start/server";
++import { getRequestHeader } from "@tanstack/react-start/server";
+ import { decode } from "decode-formdata";
+ import { ServerValidateError } from "./error.js";
+ import { setInternalTanStackCookie } from "./utils.js";
+@@ -21,7 +21,7 @@ const createServerValidate = (defaultOpts) => async (formData, info) => {
+       formApi: void 0
+     });
+   };
+-  const referer = getHeader("referer");
++  const referer = getRequestHeader("referer");
+   const data = decode(formData, info);
+   const onServerError = await runValidator({
+     value: data,
