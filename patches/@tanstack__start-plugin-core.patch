@@ -1,0 +1,14 @@
+diff --git a/dist/esm/plugin.js b/dist/esm/plugin.js
+index 3671e5512876c4d8f7a5051574f45b259dea48b8..5ff154e02c62e3d13bf3e4bf8430bfd957182679 100644
+--- a/dist/esm/plugin.js
++++ b/dist/esm/plugin.js
+@@ -123,7 +123,8 @@ function TanStackStartVitePluginCore(corePluginOpts, startPluginOpts) {
+                   include: [/node_modules/]
+                 },
+                 copyPublicDir: viteConfig.environments?.[VITE_ENVIRONMENT_NAMES.server]?.build?.copyPublicDir ?? false
+-              }
++              },
++              optimizeDeps: [vite.normalizePath(routerFilePath)]
+             }
+           },
+           resolve: {

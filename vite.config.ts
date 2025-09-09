@@ -2,8 +2,21 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { defineConfig } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import viteReact from "@vitejs/plugin-react";
+import { cloudflare } from "@cloudflare/vite-plugin";
 
 export default defineConfig({
+  // environments: {
+  //   client: {
+  //     optimizeDeps: {
+  //       exclude: ["@tanstack/react-form"],
+  //     },
+  //   },
+  //   ssr: {
+  //     optimizeDeps: {
+  //       exclude: ["@tanstack/react-form"],
+  //     },
+  //   },
+  // },
   server: {
     port: 3000,
   },
@@ -11,6 +24,7 @@ export default defineConfig({
     tsConfigPaths({
       projects: ["./tsconfig.json"],
     }),
+    cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart(),
     viteReact(),
   ],
