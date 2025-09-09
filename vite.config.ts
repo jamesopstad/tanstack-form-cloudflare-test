@@ -5,18 +5,6 @@ import viteReact from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
 
 export default defineConfig({
-  // environments: {
-  //   client: {
-  //     optimizeDeps: {
-  //       exclude: ["@tanstack/react-form"],
-  //     },
-  //   },
-  //   ssr: {
-  //     optimizeDeps: {
-  //       exclude: ["@tanstack/react-form"],
-  //     },
-  //   },
-  // },
   server: {
     port: 3000,
   },
